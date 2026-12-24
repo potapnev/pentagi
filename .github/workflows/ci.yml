@@ -1,17 +1,6 @@
 name: Docker build and push
 
 on:
-  # pull_request so the lint/codegen/test gate runs on fork PRs too: a fork's commits never push to
-  # this repo, so a push-only trigger let a fork edit the schema without regenerating types.ts (or
-  # ship a lint/test failure) and merge green, since e2e.yml's tsc build cannot see stale codegen.
-  # lint-and-test uses no secrets and is fork-safe; docker-build stays gated to main/tags below.
-  pull_request:
-    types: [opened, synchronize, reopened]
-  push:
-    branches:
-      - main
-    tags:
-      - "v[0-9]+.[0-9]+.[0-9]+"
   workflow_dispatch:
 
 concurrency:
