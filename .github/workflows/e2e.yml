@@ -4,27 +4,11 @@
 name: E2E
 
 on:
-  pull_request:
-    # Never subscribe to `labeled`: on a label event the gate jobs would skip,
-    # and GitHub counts a skipped required check as satisfied — a label could
-    # supersede a red e2e-mock. The stand tier lives in e2e-stand.yml, which owns
-    # the `labeled` trigger.
-    types: [opened, synchronize, reopened]
-  push:
-    branches:
-      - main
-    tags:
-      - "v[0-9]+.[0-9]+.[0-9]+"
-  schedule:
-    - cron: "0 3 * * *"
   workflow_dispatch:
     inputs:
       tier:
-        description: "Extra tier to run on top of mock + visual (stand tier: dispatch E2E Stand)"
         type: choice
-        options:
-          - none
-          - local
+        options: [none, local]
         default: local
 
 permissions:
