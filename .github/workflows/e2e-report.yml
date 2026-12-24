@@ -4,10 +4,7 @@
 name: E2E report
 
 on:
-  workflow_run:
-    workflows: ["E2E"]
-    types:
-      - completed
+  workflow_dispatch:
 
 permissions:
   actions: read
